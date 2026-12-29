@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="com-tarja">
+<head>
+  <!-- GTM server-side do CPPEM. É ele que carrega a PixelX: não adicionar o
+       loader direto (pxa.cppem.com.br/remote), senão o Lead conta em dobro. -->
+  <script>(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+  'https://sgtm.cppem.com.br/metrics/'+dl;f.parentNode.insertBefore(j,f);})
+  (window,document,'script','dataLayer');</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana Zero | Carreiras Policiais: aulas presenciais gratuitas no CPPEM</title>
+  <meta name="description" content="Uma semana de aulas presenciais gratuitas no CPPEM, em Caruaru, a partir de 4 de janeiro, das 19h às 22h. São 110 vagas, com 7 dias de plataforma grátis.">
+  <link rel="canonical" href="https://semanzero.cppem.com.br/">
+  <meta name="theme-color" content="#0a0a0b">
+
+  <link rel="icon" href="public/favicon.ico" sizes="48x48">
+  <link rel="icon" href="public/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="public/favicon-192.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CPPEM Concursos Públicos">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://semanzero.cppem.com.br/">
+  <meta property="og:title" content="Semana Zero | Carreiras Policiais">
+  <meta property="og:description" content="Uma semana de aulas presenciais gratuitas em Caruaru, a partir de 4 de janeiro. São 110 vagas.">
+  <meta property="og:image" content="https://semanzero.cppem.com.br/public/og-semanazero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Semana Zero | Carreiras Policiais",
+    "description": "Uma semana de aulas presenciais gratuitas no CPPEM para quem quer começar ou reorganizar a preparação para concursos policiais.",
+    "startDate": "2027-01-04T19:00:00-03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "maximumAttendeeCapacity": 110,
+    "isAccessibleForFree": true,
+    "image": "https://semanzero.cppem.com.br/public/og-semanazero.jpg",
+    "organizer": { "@type": "Organization", "name": "CPPEM Concursos Públicos", "url": "https://cppem.com.br/" },
+    "location": { "@type": "Place", "name": "CPPEM Concursos", "address": { "@type": "PostalAddress", "addressLocality": "Caruaru", "addressRegion": "PE", "addressCountry": "BR" } },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://semanzero.cppem.com.br/" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oxanium:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="public/fundo/atirador.webp" media="(min-width: 640px)">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Abertura: decide antes de pintar, para a página não piscar por baixo. Quem
+       chega por link com # ou pediu menos movimento entra direto. O relógio de
+       14 s é a rede de segurança: a página nunca fica presa atrás da cena. -->
+  <script>(function(d){if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pronto');return}
+  d.classList.add('intro');setTimeout(function(){d.classList.remove('intro');d.classList.add('pronto')},14000)})(document.documentElement);</script>
+</head>
+<body>
+<noscript><iframe src="https://sgtm.cppem.com.br/ns.html?id=GTM-PJ379FLQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- ============ ABERTURA (abertura.js) ============ -->
+<div class="abertura" id="abertura">
+  <canvas id="telaAbertura" aria-hidden="true"></canvas>
+  <button type="button" id="pularAbertura">Pular abertura</button>
+</div>
+
+<a class="pular" href="#inscricao">Ir para a inscrição</a>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <!-- texto montado no script.js a partir de vagasRestantes (dados.js) -->
+  <p class="tarja" id="tarja"><b>Só 110 vagas</b> <span>A turma começa em 4 de janeiro</span></p>
+  <div class="miolo">
+    <a href="#inicio" aria-label="CPPEM, voltar ao início"><img src="public/logo-cppem.webp" alt="CPPEM Concursos Públicos" width="700" height="239"></a>
+    <nav aria-label="Seções da página">
+      <a href="#farda">Carreiras</a>
+      <a href="#alunos">Alunos</a>
+      <a href="#semana">Vagas</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao botao--menor" href="#inscricao">Quero minha vaga</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__foto" id="heroFoto" aria-hidden="true"></div>
+    <div class="grade" aria-hidden="true"></div>
+    <div class="miolo hero__conteudo">
+      <div class="hero__texto">
+        <p class="olho">Presencial e gratuito em Caruaru</p>
+        <h1>Semana <span class="h1__zero">Zero</span> <span class="h1__sub">Carreiras Policiais</span></h1>
+        <div class="tropa" role="img" aria-label="Brasões da Polícia Civil, Polícia Federal, CPPEM, Polícia Penal e Polícia Rodoviária Federal">
+          <img src="public/brasoes/pc.webp" alt="" fetchpriority="high" width="650" height="905"><img src="public/brasoes/pf.webp" alt="" fetchpriority="high" width="527" height="640"><img class="tropa__leao" src="public/emblema-leao.webp" alt="" fetchpriority="high" width="400" height="465"><img src="public/brasoes/pp.webp" alt="" fetchpriority="high" width="305" height="395"><img src="public/brasoes/prf.webp" alt="" fetchpriority="high" width="527" height="640">
+        </div>
+        <dl class="ficha">
+          <div><dt>Começa em</dt><dd>4 de janeiro</dd></div>
+          <div><dt>Horário</dt><dd>19h às 22h</dd></div>
+          <div><dt>Vagas</dt><dd>Somente 110</dd></div>
+          <div><dt>Valor</dt><dd>Gratuito</dd></div>
+        </dl>
+      </div>
+
+      <div class="cartao" id="inscricao" tabindex="-1">
+        <div class="cartao__form" id="blocoForm">
+          <h2>Garanta sua vaga</h2>
+          <p>Leva menos de um minuto.</p>
+
+          <!-- NOMENCLATURA DA PIXELX: não renomear id, name nem class. A regra
+               de conversão do painel está presa a este <form>, e por isso há um
+               único formulário na página. Todos os botões trazem para cá. -->
+          <form name="lead_form" id="IPEyzyfmJhKQEYIXAlZH" novalidate>
+            <div class="campo">
+              <label for="lead_name">Nome completo</label>
+              <input type="text" id="lead_name" name="name" autocomplete="name" required aria-describedby="erro_name">
+              <span class="erro" id="erro_name" data-error-for="name"></span>
+            </div>
+            <div class="campo">
+              <label for="lead_email">E-mail</label>
+              <input type="email" id="lead_email" name="email" autocomplete="email" required aria-describedby="erro_email">
+              <span class="erro" id="erro_email" data-error-for="email"></span>
+            </div>
+            <div class="campo">
+              <label for="lead_phone">WhatsApp com DDD</label>
+              <input class="pxa_mask_phone" type="text" id="lead_phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(81) 90000-0000" required aria-describedby="erro_phone">
+              <span class="erro" id="erro_phone" data-error-for="phone"></span>
+            </div>
+            <button class="botao botao--cheio" type="submit" id="lead_submit"><span class="botao__texto">Quero minha vaga</span></button>
+            <p class="cartao__nota">Usamos seus dados para organizar sua vaga e falar com você sobre o evento e o CPPEM.</p>
+          </form>
+        </div>
+
+        <div class="cartao__aviso" id="blocoOk" role="status" hidden>
+          <h2>Inscrição recebida</h2>
+          <p>Agora entre no grupo de avisos da Semana Zero. É por lá que a equipe fala com a turma.</p>
+          <a class="botao botao--cheio" data-grupo href="https://links.cppem.com.br/gp-s0">Entrar no grupo</a>
+        </div>
+        <div class="cartao__aviso" id="blocoCheio" hidden>
+          <h2>As 110 vagas acabaram</h2>
+          <p>Entre no grupo de avisos para saber se abrir lugar e quando será a próxima turma.</p>
+          <a class="botao botao--cheio" data-grupo href="https://links.cppem.com.br/gp-s0">Entrar no grupo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="letreiro" aria-hidden="true">
+    <div class="letreiro__trilho"><ul>
+      <li>Polícia Civil</li><li>Somente 110 vagas</li><li>Polícia Federal</li><li>7 dias de plataforma grátis</li><li>Polícia Penal</li><li>Aulas das 19h às 22h</li><li>Polícia Rodoviária Federal</li><li>Começa em 4 de janeiro</li>
+    </ul></div>
+  </div>
+
+  <!-- ============ CARREIRAS: tudo num espaço só, PRF em destaque ============ -->
+  <section class="farda" id="farda" data-ativa="prf" aria-labelledby="farda-t">
+    <div class="farda__foto" aria-hidden="true"><i id="miraFoto"></i></div>
+    <div class="grade" aria-hidden="true"></div>
+    <!-- ciclo de 2 s, no máximo duas piscadas por cor: não encurtar (WCAG 2.3.1) -->
+    <div class="giroflex" aria-hidden="true"><i class="giro-v"></i><i class="giro-a"></i></div>
+    <div class="sirene" aria-hidden="true"><i class="giro-v"></i><i></i><i class="giro-a"></i></div>
+    <div class="miolo">
+      <div class="revela">
+        <p class="olho">Carreiras no radar de 2027</p>
+        <h2 id="farda-t">Qual farda vai ser a <span class="ouro">sua?</span></h2>
+      </div>
+
+      <div class="abas revela" role="tablist" aria-label="Escolha a carreira">
+        <button type="button" role="tab" id="aba-prf" aria-controls="painel-prf" aria-selected="true" data-carreira="prf"><img src="public/brasoes/prf.webp" alt="" width="527" height="640" loading="lazy"><span><b>PRF</b><em>Rodoviária Federal</em></span></button>
+        <button type="button" role="tab" id="aba-pc" aria-controls="painel-pc" aria-selected="false" tabindex="-1" data-carreira="pc"><img src="public/brasoes/pc.webp" alt="" width="650" height="905" loading="lazy"><span><b>PC</b><em>Polícia Civil</em></span></button>
+        <button type="button" role="tab" id="aba-pf" aria-controls="painel-pf" aria-selected="false" tabindex="-1" data-carreira="pf"><img src="public/brasoes/pf.webp" alt="" width="527" height="640" loading="lazy"><span><b>PF</b><em>Polícia Federal</em></span></button>
+        <button type="button" role="tab" id="aba-pp" aria-controls="painel-pp" aria-selected="false" tabindex="-1" data-carreira="pp"><img src="public/brasoes/pp.webp" alt="" width="305" height="395" loading="lazy"><span><b>PP</b><em>Polícia Penal</em></span></button>
+      </div>
+      <div class="paineis revela">
+        <article class="carreira ativo" id="painel-prf" role="tabpanel" aria-labelledby="aba-prf">
+          <img class="carreira__brasao" src="public/brasoes/prf.webp" alt="Brasão da Polícia Rodoviária Federal" width="527" height="640" loading="lazy">
+          <div class="carreira__texto">
+            <h3>Polícia Rodoviária Federal</h3>
+            <p class="carreira__numero"><strong data-conta="13000" data-fim="13 mil">13 mil</strong> policiais na projeção de expansão da PRF</p>
+            <ul class="carreira__fatos">
+              <li><b>R$ 12.253,84</b> de subsídio inicial</li>
+              <li><b>Todos os estados</b> no mesmo concurso</li>
+              <li><b>Nível superior</b> em qualquer área e <span class="junto">CNH B</span></li>
+            </ul>
+            <a class="botao" href="#inscricao">Quero me preparar para a PRF</a>
+          </div>
+        </article>
+        <article class="carreira" id="painel-pc" role="tabpanel" aria-labelledby="aba-pc">
+          <img class="carreira__brasao" src="public/brasoes/pc.webp" alt="Brasão da Polícia Civil" width="650" height="905" loading="lazy">
+          <div class="carreira__texto">
+            <h3>Polícia Civil</h3>
+            <p class="carreira__numero"><strong data-total="pc">4.867</strong> vagas no radar, em <span data-estados="pc">4</span> estados</p>
+            <ul class="carreira__fatos" data-fatos="pc"></ul>
+            <a class="botao" href="#inscricao">Quero me preparar para a PC</a>
+          </div>
+        </article>
+        <article class="carreira" id="painel-pf" role="tabpanel" aria-labelledby="aba-pf">
+          <img class="carreira__brasao" src="public/brasoes/pf.webp" alt="Brasão da Polícia Federal" width="527" height="640" loading="lazy">
+          <div class="carreira__texto">
+            <h3>Polícia Federal</h3>
+            <p class="carreira__numero"><strong>Novo edital</strong> nos planos da PF para 2027</p>
+            <ul class="carreira__fatos">
+              <li><b>1.000 vagas</b> no último edital, de 2025</li>
+              <li><b>1.000 excedentes</b> autorizados</li>
+              <li><b>Cebraspe</b> foi a última banca</li>
+            </ul>
+            <a class="botao" href="#inscricao">Quero me preparar para a PF</a>
+          </div>
+        </article>
+        <article class="carreira" id="painel-pp" role="tabpanel" aria-labelledby="aba-pp">
+          <img class="carreira__brasao" src="public/brasoes/pp.webp" alt="Brasão da Polícia Penal" width="305" height="395" loading="lazy">
+          <div class="carreira__texto">
+            <h3>Polícia Penal</h3>
+            <p class="carreira__numero"><strong data-total="pp">5.560</strong> vagas no radar, em <span data-estados="pp">7</span> estados</p>
+            <ul class="carreira__fatos" data-fatos="pp"></ul>
+            <a class="botao" href="#inscricao">Quero me preparar para a PP</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALUNOS ============ -->
+  <section class="alunos" id="alunos" aria-labelledby="alunos-t">
+    <div class="miolo revela centro">
+      <p class="olho">Quem estudou aqui</p>
+      <h2 id="alunos-t">Eles já vestem <span class="ouro">a farda</span></h2>
+      <p>Alunos do CPPEM aprovados na PRF e na Polícia Militar de Pernambuco. A próxima foto pode ser a sua.</p>
+    </div>
+    <div class="carrossel" data-vel="-46" role="group" aria-label="Fotos de alunos aprovados">
+      <div class="carrossel__trilho">
+        <ul class="fotos">
+          <li class="foto foto--prf"><img src="public/alunos/prf-thiago.webp" alt="Aluno do CPPEM aprovado na PRF, de camisa da PRF com a marca do CPPEM" width="480" height="640" loading="lazy" draggable="false"><span><img src="public/brasoes/prf.webp" alt="" width="527" height="640" loading="lazy">Aprovado na PRF</span></li>
+          <li class="foto"><img src="public/alunos/aprovado5.webp" alt="Dois alunos fardados da Polícia Militar com o professor do CPPEM entre eles" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado4.webp" alt="Professor abraça aluno no dia da formatura" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado12.webp" alt="Aluno fardado da Polícia Militar de braços cruzados" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado2.webp" alt="Professor ajusta a farda de aluno aprovado" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto foto--prf"><img src="public/alunos/prf-sala.webp" alt="Policial rodoviário federal fardado dá aula na sala do CPPEM" width="480" height="640" loading="lazy" draggable="false"><span><img src="public/brasoes/prf.webp" alt="" width="527" height="640" loading="lazy">A PRF na nossa sala</span></li>
+          <li class="foto"><img src="public/alunos/aprovado9.webp" alt="Aluno fardado comemora a formatura no estádio" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado11.webp" alt="Aluna fardada ao lado do professor do CPPEM" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado6.webp" alt="Aluno fardado e professor à noite, de braços cruzados" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado3.webp" alt="Professor cumprimenta aluno fardado" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto foto--prf"><img src="public/alunos/prf-lucas.webp" alt="Aluno do CPPEM aprovado na PRF fala sobre a preparação" width="480" height="640" loading="lazy" draggable="false"><span><img src="public/brasoes/prf.webp" alt="" width="527" height="640" loading="lazy">Aprovado na PRF</span></li>
+          <li class="foto"><img src="public/alunos/aprovado10.webp" alt="Aluno fardado e professor de punho cerrado" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado8.webp" alt="Aluno fardado abraça o professor" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+          <li class="foto"><img src="public/alunos/aprovado14.webp" alt="Aluno fardado ao lado de uma mulher na noite da formatura" width="480" height="640" loading="lazy" draggable="false"><span>Aprovação PMPE</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 110 VAGAS ============ -->
+  <section class="sala" id="semana" aria-labelledby="sala-t">
+    <div class="miolo sala__grade">
+      <div class="revela">
+        <h2 id="sala-t">São só <strong class="conta" id="contaCadeiras">110</strong> vagas</h2>
+        <div class="falta">
+          <p class="falta__t" id="escassez">Falta pouco para começar</p>
+          <div class="relogio" id="relogio" role="timer" aria-label="Tempo até a primeira aula">
+            <div><b data-r="d">00</b>dias</div><div><b data-r="h">00</b>horas</div><div><b data-r="m">00</b>min</div><div><b data-r="s">00</b>seg</div>
+          </div>
+          <p id="escassezTexto">A inscrição fecha quando a última cadeira for ocupada, mesmo antes do dia 4.</p>
+        </div>
+        <a class="botao botao--maior" href="#inscricao">Garantir minha cadeira</a>
+      </div>
+      <div class="planta revela">
+        <div class="cadeiras" id="cadeiras" aria-hidden="true"></div>
+        <p class="planta__nota" aria-hidden="true"><i></i>Esta pode ser a sua</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A SEMANA ============ -->
+  <section class="vive" aria-labelledby="vive-t">
+    <div class="miolo revela centro">
+      <p class="olho">Dentro da nossa sala</p>
+      <h2 id="vive-t">O que você vive <span class="ouro">nessa semana</span></h2>
+    </div>
+    <div class="carrossel" data-vel="54" role="group" aria-label="Fotos das aulas no CPPEM">
+      <div class="carrossel__trilho">
+        <ul class="salas">
+          <li><img src="public/sala/turma2.webp" alt="Sala do CPPEM cheia durante uma aula" width="1000" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma8.webp" alt="Alunos anotando durante a aula" width="540" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma1.webp" alt="Turma do CPPEM assistindo à aula" width="900" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma7.webp" alt="Professor fala para a turma em frente ao quadro" width="540" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma6.webp" alt="Professor explica o conteúdo no quadro" width="900" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma9.webp" alt="Turma vista do fundo da sala" width="540" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma4.webp" alt="Alunos sentados com o material de aula" width="900" height="640" loading="lazy" draggable="false"></li>
+          <li><img src="public/sala/turma5.webp" alt="Alunos atentos na sala do CPPEM" width="900" height="640" loading="lazy" draggable="false"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLATAFORMA ============ -->
+  <section class="plataforma" id="plataforma" aria-labelledby="plat-t">
+    <div class="miolo plataforma__cabeca revela">
+      <div>
+        <p class="olho">Incluído na inscrição</p>
+        <h2 id="plat-t">E mais 7 dias de <span class="ouro">plataforma grátis</span></h2>
+        <p>Continue estudando depois da aula. Na plataforma do CPPEM, você encontra as tarefas do dia, o cronograma da semana e os materiais de revisão no celular, no tablet e no computador.</p>
+      </div>
+      <img src="public/plataforma/dispositivos.webp" alt="Plataforma do CPPEM aberta em um notebook e em um celular" width="1100" height="660" loading="lazy">
+    </div>
+    <div class="miolo telas">
+      <div class="telas__janela" aria-hidden="true"><span class="telas__etapa" id="telasEtapa"></span></div>
+      <ol class="telas__passos" role="list">
+        <li class="ativo">
+          <img src="public/plataforma/mockup-missoes.webp" alt="Missões diárias do CPPEM em um iPad e um iPhone" width="1200" height="800" loading="lazy" decoding="async">
+          <h3>Saiba o que estudar hoje</h3>
+          <p>Nas Missões Diárias, você vê quais aulas assistir, quais questões resolver e o que revisar.</p>
+        </li>
+        <li>
+          <img src="public/plataforma/mockup-semana.webp" alt="Cronograma semanal do CPPEM em um MacBook" width="1200" height="800" loading="lazy" decoding="async">
+          <h3>Encaixe o estudo na sua semana</h3>
+          <p>Veja as tarefas de cada dia e distribua aulas, questões e revisões pelo tempo que você tem.</p>
+        </li>
+        <li>
+          <img class="telas__retrato" src="public/plataforma/mockup-arsenal.webp" alt="Biblioteca Arsenal de Fogo do CPPEM em um iPhone" width="720" height="1080" loading="lazy" decoding="async">
+          <h3>Encontre o material por matéria</h3>
+          <p>Abra o Arsenal de Fogo para consultar aulas, PDFs e simulados, mesmo fora da missão do dia.</p>
+        </li>
+        <li>
+          <img src="public/plataforma/mockup-resumos.webp" alt="Cadernos e resumos do CPPEM em um iPad" width="1200" height="800" loading="lazy" decoding="async">
+          <h3>Retome o que já estudou</h3>
+          <p>Reúna anotações, resumos e mapas mentais por disciplina para ter os pontos principais à mão na próxima revisão.</p>
+        </li>
+        <li>
+          <img src="public/plataforma/mockup-rendimento.webp" alt="Painel de Rendimento Operacional da plataforma CPPEM em um monitor" width="1200" height="800" loading="lazy" decoding="async">
+          <h3>Veja onde você pode melhorar</h3>
+          <p>O painel de Rendimento Operacional reúne horas estudadas, desempenho por matéria e histórico de simulados para orientar sua próxima revisão.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ DÚVIDAS ============ -->
+  <section class="duvidas" id="duvidas" aria-labelledby="duv-t">
+    <div class="miolo duvidas__grade">
+      <div class="revela">
+        <p class="olho">Dúvidas</p>
+        <h2 id="duv-t">Antes de se <span class="ouro">inscrever</span></h2>
+      </div>
+      <div>
+        <details><summary>Preciso pagar alguma coisa?</summary><p>Não. As aulas da Semana Zero e os 7 dias de plataforma são gratuitos.</p></details>
+        <details><summary>Nunca estudei para concurso. Posso ir?</summary><p>Pode. A semana foi pensada para quem vai começar do zero e também para quem quer reorganizar a preparação.</p></details>
+        <details><summary>Onde acontece?</summary><p>No CPPEM Concursos, em Caruaru, Pernambuco. <a href="https://www.google.com/maps/search/?api=1&amp;query=CPPEM+Caruaru+PE" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+        <details><summary>O concurso da PRF já tem edital?</summary><p>Ainda não. Existe um pedido de vagas em análise no governo e a corporação projeta crescer. A Semana Zero ajuda você a chegar preparado quando o edital sair.</p></details>
+        <details><summary>Serve para Polícia Militar também?</summary><p>Serve. As matérias de base se repetem entre as carreiras policiais, então o que você aprende aqui vale para mais de um concurso.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="final">
+    <div class="miolo">
+      <div class="ingresso revela">
+        <div class="ingresso__titulo">
+          <img src="public/emblema-leao.webp" alt="" width="400" height="465" loading="lazy">
+          <p class="olho">Semana Zero | Carreiras Policiais</p>
+          <h2>Seu primeiro passo <span class="ouro">é presencial</span></h2>
+        </div>
+        <dl class="ingresso__dados">
+          <div><dt>Início</dt><dd>4 de janeiro</dd></div>
+          <div><dt>Horário</dt><dd>19h às 22h</dd></div>
+          <div><dt>Local</dt><dd>CPPEM, Caruaru</dd></div>
+        </dl>
+      </div>
+      <p id="contagem" class="final__conta"></p>
+      <a class="botao botao--maior" href="#inscricao">Quero minha vaga</a>
+    </div>
+  </section>
+</main>
+
+<!-- mesmos links, redes e Central de Ajuda do rodapé do siteCppemNovo -->
+<footer class="rodape">
+  <div class="miolo">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <img src="public/logo-cppem.webp" alt="CPPEM Concursos Públicos" width="700" height="239" loading="lazy">
+        <p>Preparação estratégica para carreiras policiais, presencial em Caruaru e online.</p>
+        <a class="ajuda" href="https://central-de-ajuda.cppem.com.br" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24m5.66 0 4.24-4.24m-4.24 9.9 4.24 4.24m-9.9-4.24-4.24 4.24"/></svg>
+          <span><small>Acesso, pagamento ou aulas?</small><strong>Central de Ajuda</strong></span>
+        </a>
+      </div>
+      <div class="rodape__evento">
+        <p class="rodape__t">Semana Zero</p>
+        <ul>
+          <li>Início: 4 de janeiro</li>
+          <li>Aulas das 19h às 22h</li>
+          <li>Caruaru, Pernambuco</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=CPPEM+Caruaru+PE" target="_blank" rel="noopener">Ver no mapa</a></li>
+          <li><a href="https://wa.me/558173105354?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Semana%20Zero" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+        </ul>
+      </div>
+      <nav aria-label="O CPPEM">
+        <p class="rodape__t">O CPPEM</p>
+        <ul>
+          <li><a href="https://cppem.com.br/quem-somos" target="_blank" rel="noopener">Quem somos</a></li>
+          <li><a href="https://cppem.com.br/aprovados" target="_blank" rel="noopener">Aprovados</a></li>
+          <li><a href="https://cppem.com.br/concursos" target="_blank" rel="noopener">Concursos</a></li>
+          <li><a href="https://cppem.com.br/noticias" target="_blank" rel="noopener">Notícias</a></li>
+          <li><a href="https://cppem.com.br/parceiros" target="_blank" rel="noopener">Parceiros</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Preparações">
+        <p class="rodape__t">Preparações</p>
+        <ul>
+          <li><a href="https://cppem.com.br/plano-de-combate" target="_blank" rel="noopener">Plano de combate</a></li>
+          <li><a href="https://cppem.com.br/presencial" target="_blank" rel="noopener">Presencial</a></li>
+          <li><a href="https://cppem.com.br/produtos" target="_blank" rel="noopener">Produtos</a></li>
+          <li><a href="https://cppem.lojaintegrada.com.br" target="_blank" rel="noopener">Loja</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Conteúdo gratuito">
+        <p class="rodape__t">Conteúdo gratuito</p>
+        <ul>
+          <li><a href="https://cppem.com.br/materiais-gratuitos" target="_blank" rel="noopener">Materiais gratuitos</a></li>
+          <li><a href="https://cppem.com.br/editais" target="_blank" rel="noopener">Editais verticalizados</a></li>
+          <li><a href="https://cppem.com.br/glossario" target="_blank" rel="noopener">Glossário</a></li>
+          <li><a href="https://cppem.com.br/qg" target="_blank" rel="noopener">QG CPPEM</a></li>
+          <li><a href="https://cppem.com.br/eventos" target="_blank" rel="noopener">Eventos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="redes">
+      <p class="rodape__t">Acompanhe o CPPEM</p>
+      <ul>
+        <li><a href="https://www.instagram.com/cppemconcursos/" target="_blank" rel="noopener" aria-label="Instagram do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a></li>
+        <li><a href="https://www.youtube.com/@cppemconcursos" target="_blank" rel="noopener" aria-label="YouTube do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a2.974 2.974 0 0 0-2.094-2.106C19.555 3.583 12 3.583 12 3.583s-7.555 0-9.404.497A2.974 2.974 0 0 0 .502 6.186C0 8.047 0 11.93 0 11.93s0 3.883.502 5.744a2.974 2.974 0 0 0 2.094 2.106c1.849.497 9.404.497 9.404.497s7.555 0 9.404-.497a2.974 2.974 0 0 0 2.094-2.106C24 15.813 24 11.93 24 11.93s0-3.883-.502-5.744zM9.545 15.568V8.292l6.273 3.638-6.273 3.638z"/></svg>YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@cppemconcursos" target="_blank" rel="noopener" aria-label="TikTok do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.05.86.14V9.4a6.33 6.33 0 0 0-.86-.05A6.33 6.33 0 0 0 5 20.11a6.34 6.34 0 0 0 10.86-4.44V8.56a8.16 8.16 0 0 0 4.77 1.53V6.73c-.35 0-.7-.01-1.04-.04z"/></svg>TikTok</a></li>
+        <li><a href="https://www.threads.net/@cppemconcursos" target="_blank" rel="noopener" aria-label="Threads do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c3.581.024 6.334 1.205 8.184 3.509 1.645 2.052 2.495 4.906 2.523 8.482v.017c-.03 3.579-.879 6.43-2.525 8.482-1.848 2.305-4.602 3.486-8.184 3.509h-.006Zm-.006-2.108h.011c2.91-.02 5.095-.922 6.497-2.682 1.337-1.678 2.028-4.1 2.055-7.209-.027-3.108-.718-5.53-2.055-7.208-1.402-1.76-3.587-2.663-6.497-2.683h-.011c-2.91.02-5.095.922-6.497 2.683-1.337 1.678-2.028 4.1-2.055 7.208.027 3.109.718 5.531 2.055 7.209 1.402 1.76 3.587 2.662 6.497 2.682Zm4.36-10.158c-.105-1.167-.477-2.06-1.116-2.676-.64-.617-1.53-.926-2.67-.926-1.092 0-1.945.296-2.56.889-.616.592-.954 1.41-1.014 2.453h2.22c.044-.45.18-.79.407-1.018.227-.229.545-.343.954-.343.44 0 .775.13 1.005.389.23.259.36.665.39 1.219-1.885.087-3.315.448-4.29 1.083-.974.635-1.461 1.531-1.461 2.688 0 .99.353 1.783 1.06 2.38.706.596 1.632.894 2.778.894 1.073 0 1.946-.264 2.62-.793.674-.529 1.14-1.307 1.398-2.335.832-.212 1.492-.552 1.98-1.02.488-.468.732-1.079.732-1.833 0-.79-.23-1.41-.69-1.862-.46-.453-1.041-.719-1.743-.799Zm-2.34 2.037c-.08.937-.317 1.668-.711 2.193-.395.525-.935.787-1.62.787-.426 0-.765-.113-1.018-.34-.253-.226-.38-.526-.38-.899 0-.505.278-.91.833-1.213.555-.303 1.52-.479 2.896-.528Zm2.336-.296c.184-.096.32-.213.408-.351.087-.138.131-.303.131-.494 0-.25-.075-.449-.225-.598-.15-.149-.347-.248-.592-.296.022.289.033.583.033.883 0 .291-.014.577-.042.856h.287Z"/></svg>Threads</a></li>
+        <li><a href="https://www.facebook.com/people/Cppem-Cursos-preparat%C3%B3rios/61550943416378/" target="_blank" rel="noopener" aria-label="Facebook do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.438H7.078v-3.489h3.047V9.414c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.492 0-1.955.931-1.955 1.886v2.264h3.328l-.532 3.489h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/cppem" target="_blank" rel="noopener" aria-label="LinkedIn do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>LinkedIn</a></li>
+        <li><a href="https://wa.me/558173105354?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Semana%20Zero" target="_blank" rel="noopener" aria-label="WhatsApp do CPPEM"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a></li>
+      </ul>
+    </div>
+    <p class="rodape__fim"><span>© <span id="ano">2026</span> CPPEM Concursos Públicos</span><a href="https://cppem.com.br/" target="_blank" rel="noopener">cppem.com.br</a></p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo"><span><b>Só 110 vagas</b> Começa em 4 de janeiro</span><a class="botao botao--menor" href="#inscricao">Quero minha vaga</a></div>
+
+<script src="dados.js"></script>
+<script src="abertura.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

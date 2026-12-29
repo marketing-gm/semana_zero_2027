@@ -1,0 +1,5 @@
+.vercel
+.env*
+
+# pendencias internas
+PENDENCIAS.md
