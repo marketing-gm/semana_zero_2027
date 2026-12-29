@@ -101,8 +101,10 @@ async function liberar(pedido) {
     }
     const { http, corpo } = r;
     if (http === 201) {
-      const ate = new Date(typeof corpo.trial_ends_at === 'string' ? corpo.trial_ends_at : NaN);
-      return { situacao: 'liberado', http, tentativas, ate: ate > new Date() ? ate : null, id: typeof corpo.id === 'string' ? corpo.id : null };
+      /* a resposta real vem como { success, data: { id, trial_ends_at }, timestamp } */
+      const conta = corpo.data || corpo;
+      const ate = new Date(typeof conta.trial_ends_at === 'string' ? conta.trial_ends_at : NaN);
+      return { situacao: 'liberado', http, tentativas, ate: ate > new Date() ? ate : null, id: typeof conta.id === 'string' ? conta.id : null };
     }
     /* 409 depois de uma resposta perdida: pode ser a conta que a primeira tentativa criou */
     if (http === 409) return { situacao: talvezCriou ? 'conferir' : 'ja_cadastrado', http, tentativas };

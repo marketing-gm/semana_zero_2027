@@ -9,7 +9,8 @@ let porta, servidor, plataforma, notion, roteiro, notionCai, semColuna, logs, at
 const real = globalThis.fetch, consoleReal = { log: console.log, error: console.error };
 
 const R = {
-  201: [201, { id: 'aluno-1', trial_ends_at: amanha.toISOString() }],
+  /* formato visto na API de verdade em 29/12/2026 */
+  201: [201, { success: true, data: { id: 'aluno-1', trial_ends_at: amanha.toISOString() }, timestamp: new Date().toISOString() }],
   409: [409, { message: 'E-mail já cadastrado', statusCode: 409 }],
   429: [429, { message: 'ThrottlerException: Too Many Requests', statusCode: 429 }],
   500: [500, { message: 'erro' }],
@@ -84,7 +85,7 @@ test('201: libera, manda o contrato certo e grava o Notion como antes', async ()
 });
 
 test('201 sem data ou com corpo quebrado: liberado, sem repetir nem inventar data', async () => {
-  for (const c of [{}, { trial_ends_at: 'xx' }, { trial_ends_at: '2020-01-01' }, '<html>']) {
+  for (const c of [{}, { success: true, data: null }, { data: {} }, { trial_ends_at: 'xx' }, { trial_ends_at: '2020-01-01' }, '<html>']) {
     plataforma = []; notion = []; roteiro = [[201, c]];
     const r = await envia(); leadSalvo(r);
     assert.equal(r.corpo.plataforma.mensagem, 'Seus 7 dias de plataforma estão liberados.'); assert.equal(plataforma.length, 1);
