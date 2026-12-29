@@ -17,7 +17,7 @@ A plataforma só aceita pedidos de `https://semana-zero.cppem.com.br`. **Outra p
 
 1. Peça ao fornecedor a liberação do domínio novo e pergunte se a chave é a mesma.
 2. Copie `api/_plataforma.js` para a pasta `api/` do outro projeto da Vercel, com o `_` no nome.
-3. Nele, troque `ORIGEM` pelo domínio liberado e ajuste `CURSO_DO_CONCURSO` para as opções do formulário dessa página. Os cursos ativos estão em `CURSOS`.
+3. Nele, troque `ORIGEM` pelo domínio liberado, troque `FIM_DO_EVENTO` (ou deixe `''` se não houver evento) e ajuste `CURSO_DO_CONCURSO` para as opções do formulário dessa página. Os cursos ativos estão em `CURSOS`.
 4. Na Vercel, crie a variável `PLATAFORMA_API_KEY`, só em Production e marcada como Sensitive. A chave nunca vai para código, print ou conversa.
 5. Na função que já recebe o cadastro:
 
@@ -36,11 +36,13 @@ const resultado = await liberar({ nome, email, telefone, concurso, ip: req.heade
 
 | Resposta | A pessoa lê | A coluna "Plataforma" recebe |
 |---|---|---|
-| Conta criada | Sua plataforma está liberada até 5 de janeiro. | Liberado até 05/01/2027 · id ... |
+| Conta criada | Sua plataforma está liberada até sexta, 8 de janeiro. | Liberado até 05/01/2027 · id ... |
 | E-mail já cadastrado | Este e-mail já tem cadastro. Entre com a conta que você já usa. | Já tinha conta |
 | Resposta perdida e, na segunda vez, e-mail já cadastrado | Já está cadastrado. A equipe vai conferir. | Conferir: ... |
 | E-mail com `+` | Inscrição confirmada. Acesso depois, com outro e-mail. | Refazer: e-mail com +, pedir outro |
 | Concurso sem curso, recusa, limite, demora ou queda | Inscrição confirmada. Acesso liberado depois. | Refazer: motivo |
+
+**As duas datas são diferentes de propósito.** A pessoa lê o último dia do evento (`FIM_DO_EVENTO`, em `api/_plataforma.js`), porque o acesso será estendido até lá. Se o prazo real for depois do evento, ela lê o real. O Notion guarda sempre o prazo real devolvido pela plataforma: quem tem data antes de 08/01/2027 ainda precisa ser estendido pelo fornecedor. O site não estende nada.
 
 Só há segunda tentativa quando a resposta se perde ou vem erro 5xx. Recusa clara não se repete.
 

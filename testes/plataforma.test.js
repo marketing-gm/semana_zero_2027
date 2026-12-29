@@ -71,7 +71,7 @@ function leadSalvo(r) { assert.equal(r.codigo, 200); assert.equal(r.corpo.ok, tr
 test('201: libera, manda o contrato certo e grava o Notion como antes', async () => {
   const r = await envia(); leadSalvo(r);
   assert.equal(r.corpo.plataforma.situacao, 'liberado');
-  assert.match(r.corpo.plataforma.mensagem, /^Sua plataforma está liberada até \d{1,2} de \S+\.$/);
+  assert.match(r.corpo.plataforma.mensagem, /^Sua plataforma está liberada até [a-zç]+, \d{1,2} de \S+\.$/);
   assert.equal(plataforma.length, 1);
   const p = plataforma[0];
   assert.deepEqual(p.corpo, { nome: 'Maria Souza', email: 'maria@exemplo.com', telefone: '81988887777', course_id: '2714d69a-a0e4-4382-a566-7378f851bf16' });
@@ -84,11 +84,29 @@ test('201: libera, manda o contrato certo e grava o Notion como antes', async ()
   assert.equal(n.properties.Email.email, 'Maria@Exemplo.COM');
 });
 
-test('201 sem data ou com corpo quebrado: liberado, sem repetir nem inventar data', async () => {
+test('data mostrada: a do evento ou a real, se for depois; o Notion guarda sempre a real', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-29T17:00:00-03:00') });
+  const casos = [
+    ['2027-01-05T20:00:00Z', 'sexta, 8 de janeiro', 'Liberado até 05/01/2027'],
+    ['2027-01-09T02:59:00Z', 'sexta, 8 de janeiro', 'Liberado até 08/01/2027'], /* 23h59 de 8/1 em Recife */
+    ['2027-01-09T03:01:00Z', 'sábado, 9 de janeiro', 'Liberado até 09/01/2027'], /* 00h01 de 9/1 */
+    ['2027-01-11T20:00:00Z', 'segunda, 11 de janeiro', 'Liberado até 11/01/2027'],
+    [null, 'sexta, 8 de janeiro', 'Liberado, sem data informada'],
+  ];
+  for (const [fim, lido, coluna] of casos) {
+    const r = { situacao: 'liberado', ate: fim && new Date(fim) };
+    assert.equal(modulo.mensagem(r), `Sua plataforma está liberada até ${lido}.`); assert.equal(modulo.registro(r), coluna);
+  }
+  t.mock.timers.setTime(Date.parse('2027-01-09T12:00:00-03:00'));
+  assert.equal(modulo.mensagem({ situacao: 'liberado', ate: null }), 'Seus 7 dias de plataforma estão liberados.', 'evento já passou: não mostra data vencida');
+});
+
+test('201 sem data ou com corpo quebrado: liberado, sem repetir', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-29T17:00:00-03:00') });
   for (const c of [{}, { success: true, data: null }, { data: {} }, { trial_ends_at: 'xx' }, { trial_ends_at: '2020-01-01' }, '<html>']) {
     plataforma = []; notion = []; roteiro = [[201, c]];
     const r = await envia(); leadSalvo(r);
-    assert.equal(r.corpo.plataforma.mensagem, 'Seus 7 dias de plataforma estão liberados.'); assert.equal(plataforma.length, 1);
+    assert.equal(r.corpo.plataforma.mensagem, 'Sua plataforma está liberada até sexta, 8 de janeiro.'); assert.match(coluna(), /^Liberado, sem data informada/); assert.equal(plataforma.length, 1);
   }
 });
 

@@ -11,6 +11,10 @@ const API = 'https://api-plataforma.cppem.com.br/public/landing/alunos';
 /* endereço desta página, liberado pelo fornecedor. Outra página usa o dela, depois de liberado */
 const ORIGEM = 'https://semana-zero.cppem.com.br';
 
+/* Último dia do evento. A pessoa lê esta data quando a plataforma devolve um prazo menor,
+   porque o acesso será estendido até aqui. Página sem evento: deixe ''. */
+const FIM_DO_EVENTO = '2027-01-08';
+
 /* cursos ativos informados pelo fornecedor em 29/12/2026; o da Polícia Federal veio do dono no mesmo dia */
 const CURSOS = {
   'PM PE': '1624571d-354c-451b-acbd-ac3e15c63569',
@@ -118,16 +122,29 @@ async function liberar(pedido) {
 
 const data = (d, opcoes) => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Recife', ...opcoes }).format(d);
 
+/* o maior entre o prazo real e o fim do evento, como AAAA-MM-DD no dia de Recife; '' = não sabemos */
+function diaMostrado(ate) {
+  const dia = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Recife', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const real = ate ? dia(ate) : '';
+  return real < FIM_DO_EVENTO && dia(new Date()) <= FIM_DO_EVENTO ? FIM_DO_EVENTO : real;
+}
+
 /* o que a pessoa lê. Não diz como entrar: o fornecedor ainda não informou */
 function mensagem(r) {
-  if (r.situacao === 'liberado') return r.ate ? `Sua plataforma está liberada até ${data(r.ate, { day: 'numeric', month: 'long' })}.` : 'Seus 7 dias de plataforma estão liberados.';
+  if (r.situacao === 'liberado') {
+    const dia = diaMostrado(r.ate);
+    if (!dia) return 'Seus 7 dias de plataforma estão liberados.';
+    const d = new Date(`${dia}T12:00:00-03:00`);
+    return `Sua plataforma está liberada até ${data(d, { weekday: 'long' }).replace('-feira', '')}, ${data(d, { day: 'numeric', month: 'long' })}.`;
+  }
   if (r.situacao === 'ja_cadastrado') return 'Este e-mail já tem cadastro na plataforma. Entre com a conta que você já usa.';
   if (r.situacao === 'conferir') return 'Este e-mail já está cadastrado na plataforma. A equipe vai conferir a liberação do seu acesso.';
   if (r.situacao === 'email_com_mais') return 'Sua inscrição está confirmada. A plataforma não aceita e-mail com o sinal +, então seu acesso será liberado depois, com outro e-mail.';
   return 'Sua inscrição está confirmada. O acesso à plataforma será liberado depois.';
 }
 
-/* o que a equipe lê na coluna "Plataforma" do Notion. Filtrar por "Refazer" ou "Conferir" */
+/* o que a equipe lê na coluna "Plataforma" do Notion. Filtrar por "Refazer" ou "Conferir".
+   A data aqui é sempre a REAL da plataforma: é por ela que se sabe quem falta estender. */
 function registro(r) {
   if (r.situacao === 'liberado') return `Liberado${r.ate ? ` até ${data(r.ate, { day: '2-digit', month: '2-digit', year: 'numeric' })}` : ', sem data informada'}${r.id ? ` · id ${r.id.slice(0, 60)}` : ''}`;
   if (r.situacao === 'ja_cadastrado') return 'Já tinha conta';

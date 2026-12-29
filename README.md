@@ -49,6 +49,8 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 Quem se inscreve recebe o acesso na hora, pelo servidor (`api/inscricao.js` chama `api/_plataforma.js`). Concurso ligado a cada curso, coluna do Notion, como refazer as pendências e como ligar em outra página: `docs/liberar-plataforma-7-dias.md`.
 
+**Mudou o último dia do evento:** troque `FIM_DO_EVENTO` em `api/_plataforma.js`. É a data que a pessoa lê depois de se inscrever.
+
 Testes, sem tocar na plataforma nem no Notion: `node --test`
 
 ## Formulário e rastreamento
