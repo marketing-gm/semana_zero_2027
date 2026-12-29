@@ -150,6 +150,7 @@ h1 span { display: block; }
 .escolha li[aria-selected="true"] b { color: var(--gold-pale); }
 .escolha li[aria-selected="true"]::after { content: ""; position: absolute; right: 1rem; top: 50%; width: 7px; height: 13px; margin-top: -9px; border: solid var(--gold-pale); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .erro { display: block; min-height: 1.25em; margin-top: 4px; color: #ff9d8a; font-size: .86rem; line-height: 1.25; }
+.cartao__aviso .cartao__plataforma { min-height: 3.5em; margin-bottom: .6rem; color: var(--gold-pale); font-weight: 600; }
 .cartao__nota { margin-top: .9rem; color: var(--text-muted); font-size: .82rem; line-height: 1.5; }
 
 /* ---------- letreiro ---------- */

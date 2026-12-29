@@ -45,6 +45,12 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 **Sobre os 13 mil da PRF.** A Nova Concursos descreve o número como projeção institucional de expansão do efetivo, não como oferta de vagas em edital. O pedido formal em análise é de 533 vagas, sendo 269 de policial. Por isso a página diz "13 mil policiais na projeção de expansão da PRF". Não troque por "13 mil vagas" sem um documento que sustente.
 
+## 7 dias de plataforma
+
+Quem se inscreve recebe o acesso na hora, pelo servidor (`api/inscricao.js` chama `api/_plataforma.js`). Concurso ligado a cada curso, coluna do Notion, como refazer as pendências e como ligar em outra página: `docs/liberar-plataforma-7-dias.md`.
+
+Testes, sem tocar na plataforma nem no Notion: `node --test`
+
 ## Formulário e rastreamento
 
 - O GTM do servidor (`sgtm.cppem.com.br`) carrega a PixelX. Não adicione o loader direto nem `send_event`: o Lead contaria em dobro.

@@ -362,8 +362,12 @@
     fetch(E.endpoint + '?aba=' + encodeURIComponent(E.aba), {
       method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo
     }).then(function () {
-      /* cópia no Notion (api/inscricao.js). Se falhar, a inscrição já está na planilha. */
-      fetch('/api/inscricao', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: corpo }).catch(function () {});
+      /* cópia no Notion e liberação da plataforma (api/inscricao.js). Se falhar, a inscrição
+         já está na planilha. A resposta traz a frase pronta sobre os 7 dias. */
+      fetch('/api/inscricao', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: corpo })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { $('avisoPlataforma').textContent = r.plataforma.mensagem; })
+        .catch(function () { $('avisoPlataforma').textContent = 'Sua inscrição está confirmada. O acesso à plataforma será liberado depois.'; });
       /* 300 ms: a PixelX ainda precisa ler o formulário visível. O <form> fica no DOM. */
       setTimeout(function () { $('blocoForm').hidden = true; $('blocoOk').hidden = false; }, 300);
       /* abaixo de ~1 s a conversão não sai antes da navegação */
