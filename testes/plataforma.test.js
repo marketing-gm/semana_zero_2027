@@ -128,14 +128,14 @@ test('e-mail com +: não chama, explica e anota', async () => { const r = await 
 test('telefone que passa na página mas tem DDD impossível: lead salvo, plataforma não', async () => { const r = await envia({ telefone: '(00) 98888-7777' }); leadSalvo(r); assert.equal(plataforma.length, 0); assert.equal(coluna(), 'Refazer: telefone inválido'); });
 test('DDD 55 não é confundido com o código do país', async () => { await envia({ telefone: '(55) 98888-7777' }); assert.equal(plataforma[0].corpo.telefone, '55988887777'); });
 
-test('mapa: PC, PRF e PP têm curso; PF, vazio e valor inventado não chamam', async () => {
-  const espera = { PC: '2714d69a-a0e4-4382-a566-7378f851bf16', PRF: '6049222d-8d7d-485f-9228-f52668ad9ab0', PP: 'db4418ab-86f8-4943-9ced-aac5dc8421c1', PF: null, '': null, constructor: null, '1624571d-354c-451b-acbd-ac3e15c63569': null };
+test('mapa: PC, PF, PRF e PP têm curso; vazio e valor inventado não chamam', async () => {
+  const espera = { PC: '2714d69a-a0e4-4382-a566-7378f851bf16', PRF: '6049222d-8d7d-485f-9228-f52668ad9ab0', PP: 'db4418ab-86f8-4943-9ced-aac5dc8421c1', PF: '6f4c1ccf-6ab4-4057-a963-5a998a3dde83', '': null, constructor: null, '1624571d-354c-451b-acbd-ac3e15c63569': null };
   for (const [concurso, id] of Object.entries(espera)) {
     plataforma = []; notion = []; const r = await envia({ concurso, course_id: 'e1702575-5b83-4b3e-aaf7-6e6b30227d54' }); leadSalvo(r);
     if (!id) assert.equal(coluna(), 'Refazer: sem curso');
     assert.equal(plataforma[0]?.corpo.course_id ?? null, id, concurso);
   }
-  assert.equal(Object.keys(modulo.CURSOS).length, 11);
+  assert.equal(Object.keys(modulo.CURSOS).length, 12);
   for (const c of Object.values(modulo.CURSO_DO_CONCURSO)) if (c) assert.ok(modulo.CURSOS[c]);
 });
 

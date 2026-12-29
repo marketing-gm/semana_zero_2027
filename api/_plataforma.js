@@ -11,7 +11,7 @@ const API = 'https://api-plataforma.cppem.com.br/public/landing/alunos';
 /* endereço desta página, liberado pelo fornecedor. Outra página usa o dela, depois de liberado */
 const ORIGEM = 'https://semana-zero.cppem.com.br';
 
-/* cursos ativos informados pelo fornecedor em 29/12/2026 */
+/* cursos ativos informados pelo fornecedor em 29/12/2026; o da Polícia Federal veio do dono no mesmo dia */
 const CURSOS = {
   'PM PE': '1624571d-354c-451b-acbd-ac3e15c63569',
   'PM AL 2026': '24d5b740-a53a-4523-ad11-b6f50dae9245',
@@ -24,16 +24,15 @@ const CURSOS = {
   'PM PB': '464d4ada-6b31-42ea-868a-0d6cc85a3757',
   'PRF Administrativo': '6049222d-8d7d-485f-9228-f52668ad9ab0',
   'Perito básico': 'e1702575-5b83-4b3e-aaf7-6e6b30227d54',
+  'Polícia Federal': '6f4c1ccf-6ab4-4057-a963-5a998a3dde83',
 };
 
 /* Único lugar que liga o concurso do formulário ao curso (confirmado em 29/12/2026).
    null = sem o ID do curso: a inscrição entra e o acesso fica pendente.
-   PF: o curso existe na plataforma, mas o fornecedor ainda não passou o ID. Quando
-   passar, inclua 'Polícia Federal': 'ID' em CURSOS e troque aqui para PF: 'Polícia Federal'.
    Não chute um curso: depois da conta criada, a API responde 409 e não troca. */
 const CURSO_DO_CONCURSO = {
   PC: 'Polícia Civil PE',
-  PF: null,
+  PF: 'Polícia Federal',
   PRF: 'PRF Administrativo',
   PP: 'Polícia Penal PE',
 };

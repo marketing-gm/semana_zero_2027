@@ -53,9 +53,9 @@ Em `api/_plataforma.js`, cada concurso do formulário aponta para um curso:
 | PC | Polícia Civil PE |
 | PRF | PRF Administrativo |
 | PP | Polícia Penal PE |
-| PF | falta o ID do curso; por enquanto fica como `Refazer: sem curso` |
+| PF | Polícia Federal |
 
-Quando o ID da Polícia Federal chegar: inclua `'Polícia Federal': 'ID'` em `CURSOS`, troque `PF: null` por `PF: 'Polícia Federal'`, ajuste o teste do mapa e publique.
+Para incluir um curso: ponha o nome e o ID em `CURSOS`, aponte o concurso para esse nome em `CURSO_DO_CONCURSO`, ajuste o teste do mapa e publique. Concurso com `null` não é liberado e fica como `Refazer: sem curso`.
 
 ## A coluna no Notion
 
