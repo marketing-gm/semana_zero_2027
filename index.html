@@ -133,6 +133,21 @@
               <input class="pxa_mask_phone" type="text" id="lead_phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(81) 90000-0000" required aria-describedby="erro_phone">
               <span class="erro" id="erro_phone" data-error-for="phone"></span>
             </div>
+            <!-- lista própria: o <select> nativo não mostra o brasão. A escolha
+                 fica no value do botão. Sem prefixo lead_, que é da PixelX. -->
+            <div class="campo escolha" id="escolhaConcurso">
+              <label id="rotulo_concurso" for="concurso">Qual concurso você quer?</label>
+              <div class="escolha__caixa">
+                <button type="button" id="concurso" value="" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lista_concurso" aria-required="true" aria-labelledby="rotulo_concurso" aria-describedby="erro_concurso"><span class="escolha__valor">Escolha o concurso</span></button>
+                <ul id="lista_concurso" role="listbox" aria-labelledby="rotulo_concurso" hidden>
+                  <li role="option" id="concurso_pc" data-valor="PC" aria-selected="false"><img src="public/brasoes/pc.webp" alt="" width="650" height="905"><span><b>PC</b> <em>Polícia Civil</em></span></li>
+                  <li role="option" id="concurso_pf" data-valor="PF" aria-selected="false"><img src="public/brasoes/pf.webp" alt="" width="527" height="640"><span><b>PF</b> <em>Polícia Federal</em></span></li>
+                  <li role="option" id="concurso_prf" data-valor="PRF" aria-selected="false"><img src="public/brasoes/prf.webp" alt="" width="527" height="640"><span><b>PRF</b> <em>Polícia Rodoviária Federal</em></span></li>
+                  <li role="option" id="concurso_pp" data-valor="PP" aria-selected="false"><img src="public/brasoes/pp.webp" alt="" width="305" height="395"><span><b>PP</b> <em>Polícia Penal</em></span></li>
+                </ul>
+              </div>
+              <span class="erro" id="erro_concurso" data-error-for="concurso"></span>
+            </div>
             <button class="botao botao--cheio" type="submit" id="lead_submit"><span class="botao__texto">Quero minha vaga</span></button>
             <p class="cartao__nota">Usamos seus dados para organizar sua vaga e falar com você sobre o evento e o CPPEM.</p>
           </form>

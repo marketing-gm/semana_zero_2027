@@ -7,6 +7,8 @@
  * A planilha continua recebendo o lead direto da página: isto é um segundo destino.
  */
 const DATA_SOURCE_ID = process.env.NOTION_SEMANA_ZERO_DATA_SOURCE_ID || '445bbae8-074c-819a-ae43-000b95374809';
+/* lista fechada: o Notion cria opção nova no select para qualquer texto que receba */
+const CONCURSOS = ['PC', 'PF', 'PRF', 'PP'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const limpa = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -46,6 +48,8 @@ module.exports = async function handler(req, res) {
   }
 
   const pagina = limpa(corpo.pagina, 1500);
+  /* sem concurso (página antiga aberta) ou com valor fora da lista, a inscrição entra do mesmo jeito */
+  const concurso = CONCURSOS.includes(corpo.concurso) ? corpo.concurso : null;
   try {
     const r = await fetch('https://api.notion.com/v1/pages', {
       method: 'POST',
@@ -56,6 +60,7 @@ module.exports = async function handler(req, res) {
           Nome: { title: texto(nome) },
           WhatsApp: { phone_number: telefone },
           Email: { email },
+          Concurso: { select: concurso ? { name: concurso } : null },
           Status: { select: { name: 'Novo' } },
           Origem: { rich_text: texto(limpa(corpo.utm_source, 200)) },
           Campanha: { rich_text: texto(limpa(corpo.utm_campaign, 200)) },

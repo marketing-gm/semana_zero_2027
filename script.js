@@ -277,7 +277,7 @@
   /* ---------- 5. formulário ---------- */
   var form = $(E.pixelxId);
   if (!form) { console.error('[inscrição] O id do <form> precisa ser igual a EVENTO.pixelxId.'); return; }
-  var campos = { name: $('lead_name'), email: $('lead_email'), phone: $('lead_phone') }, botao = $('lead_submit'), enviado = false;
+  var campos = { name: $('lead_name'), email: $('lead_email'), phone: $('lead_phone'), concurso: $('concurso') }, botao = $('lead_submit'), enviado = false;
 
   /* conta só os dígitos nacionais: a máscara da PixelX escreve "+55" como texto */
   function digitos(v) { return String(v).trim().replace(/^\+\s*55\s*/, '').replace(/\D/g, ''); }
@@ -286,6 +286,7 @@
     if (k === 'name' && !/^\S{2,}(\s+\S+)+$/.test(v)) msg = 'Escreva nome e sobrenome.';
     if (k === 'email' && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) msg = 'Confira o e-mail. Exemplo: nome@gmail.com';
     if (k === 'phone') { var d = digitos(v); if (d.length !== 11 || d[2] !== '9') msg = 'Escreva o celular com DDD. Exemplo: (81)\u00a090000\u20110000'; }
+    if (k === 'concurso' && !v) msg = 'Escolha o concurso.';
     form.querySelector('[data-error-for="' + k + '"]').textContent = msg;
     campos[k].classList.toggle('is-invalid', !!msg);
     campos[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
@@ -295,6 +296,58 @@
   Object.keys(campos).forEach(function (k) { campos[k].addEventListener('input', function () { if (campos[k].classList.contains('is-invalid')) checa(k); }); });
   function focaErro() { var r = form.querySelector('.is-invalid'); if (r) r.focus(); }
 
+  /* lista do concurso: o foco fica sempre no botão e aria-activedescendant
+     aponta a opção da vez. A escolha mora no value do botão. */
+  (function () {
+    var bt = campos.concurso, lista = $('lista_concurso'), ops = todos('[role="option"]', lista), vez = -1;
+    function aponta(n) {
+      vez = n;
+      ops.forEach(function (o, i) { o.classList.toggle('ativa', i === n); });
+      if (n < 0) bt.removeAttribute('aria-activedescendant'); else bt.setAttribute('aria-activedescendant', ops[n].id);
+    }
+    function abre(n) {
+      lista.hidden = false; lista.classList.remove('para-cima'); bt.setAttribute('aria-expanded', 'true'); bt.focus({ preventScroll: true });
+      /* embaixo o limite é a tela ou o fim da seção, que corta o que passar */
+      var r = bt.getBoundingClientRect(), alt = lista.offsetHeight + 8;
+      var baixo = Math.min(window.innerHeight, $('inicio').getBoundingClientRect().bottom) - r.bottom, cima = r.top - $('topo').getBoundingClientRect().bottom;
+      lista.classList.toggle('para-cima', baixo < alt && cima > baixo);
+      lista.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+      var atual = ops.findIndex(function (o) { return o.dataset.valor === bt.value; });
+      aponta(atual < 0 ? n : atual);
+    }
+    function fecha() { if (lista.hidden) return; lista.hidden = true; bt.setAttribute('aria-expanded', 'false'); aponta(-1); }
+    function marca(o) {
+      bt.value = o.dataset.valor; bt.querySelector('.escolha__valor').innerHTML = o.innerHTML;
+      ops.forEach(function (x) { x.setAttribute('aria-selected', x === o); });
+      fecha(); checa('concurso');
+    }
+    /* com mouse ou dedo nada começa destacado, para não parecer já escolhido */
+    bt.addEventListener('click', function () { if (lista.hidden) abre(-1); else fecha(); });
+    bt.addEventListener('keydown', function (ev) {
+      var t = ev.key, fim = ops.length - 1;
+      if (t === 'Tab') return fecha();
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'Escape'].indexOf(t) < 0) return;
+      if (t === 'Escape' && lista.hidden) return;
+      ev.preventDefault();
+      if (lista.hidden) return abre(t === 'End' || t === 'ArrowUp' ? fim : 0);
+      if (t === 'Escape') fecha();
+      else if (t === 'Home') aponta(0);
+      else if (t === 'End') aponta(fim);
+      else if (t === 'ArrowDown') aponta(Math.min(fim, vez + 1));
+      else if (t === 'ArrowUp') aponta(vez < 0 ? fim : Math.max(0, vez - 1));
+      else if (vez >= 0) marca(ops[vez]);
+    });
+    /* no Firefox o espaço ainda vira clique ao soltar a tecla */
+    bt.addEventListener('keyup', function (ev) { if (ev.key === ' ') ev.preventDefault(); });
+    bt.addEventListener('blur', fecha);
+    lista.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    ops.forEach(function (o, n) {
+      o.addEventListener('click', function () { marca(o); });
+      o.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse' && vez !== n) aponta(n); });
+    });
+    document.addEventListener('pointerdown', function (ev) { if (!$('escolhaConcurso').contains(ev.target)) fecha(); });
+  })();
+
   function envia() {
     if (enviado) return;
     enviado = true;
@@ -302,7 +355,7 @@
     var q = new URLSearchParams(location.search);
     var corpo = JSON.stringify({
       aba: E.aba, origem: E.aba, produto: E.produto, pagina: location.href,
-      nome: campos.name.value.trim(), email: campos.email.value.trim(), telefone: campos.phone.value.trim(),
+      nome: campos.name.value.trim(), email: campos.email.value.trim(), telefone: campos.phone.value.trim(), concurso: campos.concurso.value,
       utm_source: q.get('utm_source') || '', utm_campaign: q.get('utm_campaign') || '', data: new Date().toLocaleString('pt-BR')
     });
     /* text/plain + JSON é contrato com o doPost: urlencoded faz o lead sumir sem erro */
