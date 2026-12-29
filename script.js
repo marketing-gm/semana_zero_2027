@@ -300,15 +300,17 @@
     enviado = true;
     botao.disabled = true; botao.querySelector('.botao__texto').textContent = 'Enviando...';
     var q = new URLSearchParams(location.search);
+    var corpo = JSON.stringify({
+      aba: E.aba, origem: E.aba, produto: E.produto, pagina: location.href,
+      nome: campos.name.value.trim(), email: campos.email.value.trim(), telefone: campos.phone.value.trim(),
+      utm_source: q.get('utm_source') || '', utm_campaign: q.get('utm_campaign') || '', data: new Date().toLocaleString('pt-BR')
+    });
     /* text/plain + JSON é contrato com o doPost: urlencoded faz o lead sumir sem erro */
     fetch(E.endpoint + '?aba=' + encodeURIComponent(E.aba), {
-      method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        aba: E.aba, origem: E.aba, produto: E.produto, pagina: location.href,
-        nome: campos.name.value.trim(), email: campos.email.value.trim(), telefone: campos.phone.value.trim(),
-        utm_source: q.get('utm_source') || '', utm_campaign: q.get('utm_campaign') || '', data: new Date().toLocaleString('pt-BR')
-      })
+      method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo
     }).then(function () {
+      /* cópia no Notion (api/inscricao.js). Se falhar, a inscrição já está na planilha. */
+      fetch('/api/inscricao', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: corpo }).catch(function () {});
       /* 300 ms: a PixelX ainda precisa ler o formulário visível. O <form> fica no DOM. */
       setTimeout(function () { $('blocoForm').hidden = true; $('blocoOk').hidden = false; }, 300);
       /* abaixo de ~1 s a conversão não sai antes da navegação */
