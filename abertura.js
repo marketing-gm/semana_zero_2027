@@ -1,7 +1,7 @@
 /* =========================================================
    SEMANA ZERO | abertura de tela cheia
    Os brasões vêm do lado de quem assiste, enormes, e batem na tela: PF e PP
-   juntas, menores, depois PCPE e PRF racham o vidro aos poucos. Com a PMPE ele desaba, os brasões caem inteiros e
+   juntas, menores, depois PC e PRF racham o vidro aos poucos. Com a PM ele desaba, os brasões caem inteiros e
    atrás aparece o leão com o nome Semana Zero. Depois a página abre.
 
    desenhar(t) depende só do tempo: o mesmo t dá sempre o mesmo quadro.
@@ -147,7 +147,7 @@ window.Abertura = function (tela, img) {
     g.save(); g.translate(W / 2, H / 2); g.rotate(-.42);
     [[-.62, .16, .035], [-.4, .05, .05], [.12, .24, .028], [.5, .06, .045]].forEach(function (f) { g.fillStyle = 'rgba(255,255,255,' + f[2] + ')'; g.fillRect(f[0] * D, -D * 1.2, f[1] * D, D * 2.4); });
     g.restore();
-    /* sirene chegando junto com a PMPE: um pulso de cada cor */
+    /* sirene chegando junto com a PM: um pulso de cada cor */
     var v = Math.sin(Math.PI * faixa(t, 1.9, 2.3)), a = Math.sin(Math.PI * faixa(t, 2.22, 2.62)), f = faixa(t, BATE.pm - .02, BATE.pm + .06) * .3;
     if (v + f > 0) luz(g, -W * .05, H * .1, D * .62, '229,50,45', (v * .6 + f).toFixed(3));
     if (a + f > 0) luz(g, W * 1.05, H * .1, D * .62, '47,123,255', (a * .6 + f).toFixed(3));
@@ -157,7 +157,7 @@ window.Abertura = function (tela, img) {
     if (soVidro) return;
     ANTES.forEach(function (k) { if (t >= BATE[k]) desenhaBrasao(g, k, t); });
     ANTES.forEach(function (k) { if (t < BATE[k]) desenhaBrasao(g, k, t); });
-    /* tudo escurece para a PMPE entrar e reacende na batida */
+    /* tudo escurece para a PM entrar e reacende na batida */
     var esc = faixa(t, BATE.pm - VOO.pm, BATE.pm), some = 1 - faixa(t, BATE.pm, QUEBRA);
     if (esc * some > 0) { g.fillStyle = 'rgba(8,8,10,' + (esc * some * .62).toFixed(3) + ')'; g.fillRect(-60, -60, W + 120, H + 120); }
     if (esc) { luz(g, W / 2, H / 2, D * .5, '240,220,176', (.3 * esc * esc * some).toFixed(3)); desenhaBrasao(g, 'pm', t); }

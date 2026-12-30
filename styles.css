@@ -98,7 +98,7 @@ h1 span { display: block; }
 .h1__sub { width: max-content; max-width: 100%; margin-top: .42em; font-size: .37em; line-height: 1.1; letter-spacing: -.02em; color: transparent;
   background: linear-gradient(100deg, #d79a35 0 30%, #ffdf94 42%, #fffdf4 50%, #ffdf94 58%, #d79a35 70% 100%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 18px rgba(233,179,82,.35)); animation: lustre 3.8s ease-in-out infinite; }
 @keyframes lustre { 0%, 12% { background-position: 100% 0; } 78%, 100% { background-position: 0 0; } }
-/* brasões lado a lado, a PMPE no meio e maior. PF e PP, nas pontas, são menores. Só balançam de leve, cada um no seu tempo */
+/* brasões lado a lado, a PM no meio e maior. PF e PP, nas pontas, são menores. Só balançam de leve, cada um no seu tempo */
 .tropa { display: flex; align-items: center; gap: clamp(.7rem, 1.5vw, 1.4rem); margin-top: 2rem; }
 .tropa img { width: auto; height: clamp(72px, 7.4vw, 104px); filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); animation: flutua 5s ease-in-out infinite alternate; }
 .tropa img:nth-child(2) { animation-duration: 5.8s; animation-delay: -2.2s; } .tropa img:nth-child(4) { animation-duration: 6.2s; animation-delay: -3.6s; } .tropa img:nth-child(5) { animation-duration: 5.4s; animation-delay: -1.2s; }
@@ -183,7 +183,7 @@ h1 span { display: block; }
 /* acompanha a rolagem colada embaixo do topo enquanto a seção está na tela */
 .sirene { position: sticky; z-index: 3; top: var(--topo); display: grid; grid-template-columns: 1fr 44px 1fr; gap: 6px; width: min(620px, 74%); height: 9px; margin: 0 auto -9px; }
 .giroflex, .sirene { transition: opacity .35s; }
-/* a sirene marca as três carreiras em destaque: PMPE, PCPE e PRF */
+/* a sirene marca as três carreiras em destaque: PM, PC e PRF */
 .farda:is([data-ativa="pf"], [data-ativa="pp"]) :is(.giroflex, .sirene) { opacity: 0; }
 .sirene i { border-radius: 0 0 4px 4px; background: #f4f1e8; }
 .sirene .giro-v { background: linear-gradient(90deg, #7d1512, var(--giro-v) 60%, #ff8d86); box-shadow: 0 0 34px 4px var(--giro-v); }

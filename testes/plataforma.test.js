@@ -147,7 +147,7 @@ test('e-mail com +: não chama, explica e anota', async () => { const r = await 
 test('telefone que passa na página mas tem DDD impossível: lead salvo, plataforma não', async () => { const r = await envia({ telefone: '(00) 98888-7777' }); leadSalvo(r); assert.equal(plataforma.length, 0); assert.equal(coluna(), 'Refazer: telefone inválido'); });
 test('DDD 55 não é confundido com o código do país', async () => { await envia({ telefone: '(55) 98888-7777' }); assert.equal(plataforma[0].corpo.telefone, '55988887777'); });
 
-test('PMPE (valor PM): grava no Notion e libera o curso Polícia Militar de Pernambuco', async () => {
+test('PM: grava no Notion e libera o curso Polícia Militar de Pernambuco', async () => {
   const r = await envia({ concurso: 'PM' }); leadSalvo(r);
   assert.equal(criadas()[0].corpo.properties.Concurso.select.name, 'PM');
   assert.equal(plataforma.length, 1); assert.equal(plataforma[0].corpo.course_id, '1624571d-354c-451b-acbd-ac3e15c63569');

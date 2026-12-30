@@ -8,7 +8,7 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 |---|---|
 | `dados.js` | Data, grupo, vagas restantes, inscrições abertas ou fechadas, vagas por estado |
 | `index.html` | Textos e metadados |
-| `abertura.js` | A abertura: os brasões batem na tela, a PMPE derruba o vidro e aparecem o leão e o nome Semana Zero (5 s, em canvas) |
+| `abertura.js` | A abertura: os brasões batem na tela, a PM derruba o vidro e aparecem o leão e o nome Semana Zero (5 s, em canvas) |
 | `script.js` | Dispara a abertura, contador, carrosséis, rolagem e formulário |
 | `styles.css` | Visual, com as cores e fontes do siteCppemNovo |
 
@@ -18,7 +18,7 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 **Mudar o ritmo da abertura:** os tempos, em segundos, estão nas primeiras linhas de `abertura.js`. Ela toca em toda entrada, menos para quem chega por link com `#` ou usa o aparelho com movimento reduzido. Mantenha as batidas a mais de meio segundo uma da outra, por causa dos clarões.
 
-**Trocar fotos dos carrosséis:** listas `.fotos` (alunos) e `.salas` (aulas) no `index.html`. As classes `foto--pm` e `foto--prf` dão o destaque da PMPE e da PRF. Não precisa duplicar nada: o script fecha a volta.
+**Trocar fotos dos carrosséis:** listas `.fotos` (alunos) e `.salas` (aulas) no `index.html`. As classes `foto--pm` e `foto--prf` dão o destaque da PM e da PRF. Não precisa duplicar nada: o script fecha a volta.
 
 **Rodapé:** links, redes e Central de Ajuda repetem o rodapé do siteCppemNovo (`site-footer.tsx` e `social-icons.tsx`). Mudou lá, mude também no `index.html`.
 
@@ -26,11 +26,11 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 **Mudou o número de um concurso:** edite a linha em `VAGAS`, no `dados.js`. Os totais de Polícia Civil e Penal são somados dali. Use `vagas: null` quando o número não foi divulgado.
 
-**PMPE, PCPE e PRF são os destaques**, nessa ordem: abertura, topo, seção Carreiras (com a sirene), lista do formulário e fotos. O valor gravado da PMPE é `PM` e o da PCPE é `PC`; não troque sem mudar `api/inscricao.js`, `api/_plataforma.js` e o painel de TV.
+**PM, PC e PRF são os destaques**, nessa ordem: abertura, topo, seção Carreiras (com a sirene), lista do formulário e fotos. A página fala em PM e PC, sem estado, porque o CPPEM prepara para concursos de vários estados. Os valores gravados são `PM` e `PC`; não troque sem mudar `api/inscricao.js`, `api/_plataforma.js` e o painel de TV.
 
-**Os textos da PMPE, da PF e da PRF** ficam no `index.html`, nos painéis `#painel-pm`, `#painel-pf` e `#painel-prf`. Na PMPE e na PCPE, o número grande é a linha de Pernambuco do `dados.js` (`data-vagas="pm-PE"` e `"pc-PE"`). **Depois de 21/02/2027 (prova da PMPE), revise o painel `#painel-pm` e a dúvida da Polícia Militar.** Os três destaques da PP também saem de lá: Pernambuco primeiro, depois os maiores.
+**Os textos da PM, da PF e da PRF** ficam no `index.html`, nos painéis `#painel-pm`, `#painel-pf` e `#painel-prf`. Na PM e na PC, o número grande é a linha de Pernambuco do `dados.js` (`data-vagas="pm-PE"` e `"pc-PE"`). Número, data e soldo de um estado sempre levam o nome dele: nunca apresente como nacional. **Depois de 21/02/2027 (prova da PM de Pernambuco), revise o painel `#painel-pm` e a dúvida da Polícia Militar.** Os três destaques da PP também saem de lá: Pernambuco primeiro, depois os maiores.
 
-**Mudou a data ou o horário:** `inicio` em `dados.js` controla os relógios. O texto "4 de janeiro" e "19h às 22h" aparece também em `index.html` e na imagem `public/og-semanazero-pmpe.jpg`.
+**Mudou a data ou o horário:** `inicio` em `dados.js` controla os relógios. O texto "4 de janeiro" e "19h às 22h" aparece também em `index.html` e na imagem `public/og-semanazero-pm-pc.jpg`.
 
 **Fundos:** ficam em `public/fundo`. Topo: `atirador` (o bgatirador do site). Carreiras: `operacao`. Fechamento: `leao`. O final `-m` é a versão de celular.
 

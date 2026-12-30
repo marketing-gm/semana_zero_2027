@@ -178,7 +178,7 @@
   quandoVer($('contaCadeiras').parentNode, .5, function (anima) { if (anima) conta(2600, cresce); else cresce(1); });
   quandoVer($('cadeiras'), .2, function (anima) { if (anima) conta(2600, acende); else acende(1); });
 
-  /* carreiras: clicou no brasão, troca o destaque. A sirene é da PMPE, PCPE e PRF (styles.css) */
+  /* carreiras: clicou no brasão, troca o destaque. A sirene é da PM, PC e PRF (styles.css) */
   var abas = todos('[data-carreira]'), rodada = 0;
   function numero(painel) {
     var e = painel.querySelector('[data-conta]'), minha = ++rodada; if (!e || calmo) return;
