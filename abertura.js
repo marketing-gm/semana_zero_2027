@@ -1,7 +1,7 @@
 /* =========================================================
    SEMANA ZERO | abertura de tela cheia
-   Os brasões vêm do lado de quem assiste, enormes, e batem na tela: PC, PF e
-   PP racham o vidro aos poucos. Com a PRF ele desaba, os brasões caem inteiros e
+   Os brasões vêm do lado de quem assiste, enormes, e batem na tela: PF e PP
+   juntas, menores, depois PCPE e PRF racham o vidro aos poucos. Com a PMPE ele desaba, os brasões caem inteiros e
    atrás aparece o leão com o nome Semana Zero. Depois a página abre.
 
    desenhar(t) depende só do tempo: o mesmo t dá sempre o mesmo quadro.
@@ -9,9 +9,10 @@
    ========================================================= */
 window.Abertura = function (tela, img) {
   'use strict';
-  var BATE = { pc: .55, pf: 1.17, pp: 1.79, prf: 2.65 }, VOO = { pc: .42, pf: .42, pp: .42, prf: .56 };
+  /* PF e PP batem no mesmo instante: contam como um clarão só */
+  var BATE = { pf: .55, pp: .55, pc: 1.17, prf: 1.79, pm: 2.65 }, VOO = { pf: .42, pp: .42, pc: .42, prf: .42, pm: .56 };
   var QUEBRA = 2.76, LOGO = 3.38, ABRE = 4.75, FIM = 5.45;
-  var ORDEM = ['pc', 'pf', 'pp', 'prf'];
+  var ORDEM = ['pf', 'pp', 'pc', 'prf', 'pm'], ANTES = ORDEM.slice(0, 4), APOIO = { pf: .62, pp: .62 }, TREME = { pf: 7, pp: 7, pc: 13, prf: 17, pm: 30 };
   var c = tela.getContext('2d'), W, H, D, R, dpr, pos, rachas, sombra = {}, marca, faiscas, cacos;
 
   /* sorteio com semente: as rachaduras são sempre as mesmas */
@@ -29,14 +30,14 @@ window.Abertura = function (tela, img) {
     R = Math.hypot(W, H) / 2;
     var pe = W < H, h = pe ? Math.min(W * .6, H * .32) : Math.min(W * .3, H * .52);
     pos = pe
-      ? { pc: [.3, .21, -.12], pf: [.7, .4, .1], pp: [.31, .76, -.07] }
-      : { pc: [.2, .45, -.12], pf: [.8, .43, .1], pp: [.5, .53, -.05] };
-    pos.prf = [.5, .5, 0];
-    ORDEM.forEach(function (k) { var p = pos[k]; pos[k] = { x: p[0] * W, y: p[1] * H, giro: p[2], h: h }; });
-    pos.prf.h = pe ? Math.min(W * 1.02, H * .6) : Math.min(H * .8, W * .5);
+      ? { pc: [.3, .23, -.12], prf: [.69, .43, .1], pf: [.27, .64, -.07], pp: [.7, .77, .06] }
+      : { pc: [.19, .47, -.12], prf: [.81, .45, .1], pf: [.4, .33, -.05], pp: [.6, .35, .06] };
+    pos.pm = [.5, .5, 0];
+    ORDEM.forEach(function (k) { var p = pos[k]; pos[k] = { x: p[0] * W, y: p[1] * H, giro: p[2], h: h * (APOIO[k] || 1) }; });
+    pos.pm.h = pe ? Math.min(W * 1.02, H * .6) : Math.min(H * .8, W * .5);
     D = Math.max(W, H);
     rachas = {}; faiscas = {};
-    ORDEM.forEach(function (k) { rachas[k] = racha(pos[k], k === 'prf'); faiscas[k] = faisca(k === 'prf' ? 90 : 26); });
+    ORDEM.forEach(function (k) { rachas[k] = racha(pos[k], k === 'pm'); faiscas[k] = faisca(k === 'pm' ? 90 : 26); });
     ORDEM.forEach(function (k) { if (!sombra[k]) sombra[k] = silhueta(img[k]); });
     marca = assinatura();
     estilhacar();
@@ -70,11 +71,11 @@ window.Abertura = function (tela, img) {
   }
   /* a rachadura cresce na própria batida e de novo a cada batida seguinte */
   function alcanceDe(k, t) {
-    if (k === 'prf') return faixa(t, BATE.prf, BATE.prf + .09) * 1.1;
+    if (k === 'pm') return faixa(t, BATE.pm, BATE.pm + .09) * 1.1;
     var v = 0, n = 0;
     ORDEM.forEach(function (j) {
       if (BATE[j] < BATE[k]) return;
-      v += (n === 0 ? .48 : j === 'prf' ? .5 : .16) * sai(faixa(t, BATE[j], BATE[j] + .16)); n++;
+      v += (n === 0 ? .48 : j === 'pm' ? .5 : .16) * sai(faixa(t, BATE[j], BATE[j] + .16)); n++;
     });
     return Math.min(1.1, v);
   }
@@ -118,7 +119,7 @@ window.Abertura = function (tela, img) {
     function um(q, alfa, comSombra) {
       if (q <= 0) return;
       var e = Math.min(1, q), z = 1 - Math.pow(e, 2.3), dt = t - BATE[k];
-      var esc = 1 + (k === 'prf' ? 3.4 : 4.2) * z, x = o.x + lado * W * .16 * z, y = o.y + H * .3 * z;
+      var esc = 1 + (k === 'pm' ? 3.4 : 4.2) * z, x = o.x + lado * W * .16 * z, y = o.y + H * .3 * z;
       /* na batida amassa um pouco e volta */
       if (dt > 0) esc = 1 - .1 * Math.exp(-dt * 12) * Math.cos(dt * 36);
       var h = o.h * esc, w = h * im.width / im.height, gi = o.giro + lado * .55 * z;
@@ -146,20 +147,20 @@ window.Abertura = function (tela, img) {
     g.save(); g.translate(W / 2, H / 2); g.rotate(-.42);
     [[-.62, .16, .035], [-.4, .05, .05], [.12, .24, .028], [.5, .06, .045]].forEach(function (f) { g.fillStyle = 'rgba(255,255,255,' + f[2] + ')'; g.fillRect(f[0] * D, -D * 1.2, f[1] * D, D * 2.4); });
     g.restore();
-    /* sirene chegando junto com a PRF: um pulso de cada cor */
-    var v = Math.sin(Math.PI * faixa(t, 1.9, 2.3)), a = Math.sin(Math.PI * faixa(t, 2.22, 2.62)), f = faixa(t, BATE.prf - .02, BATE.prf + .06) * .3;
+    /* sirene chegando junto com a PMPE: um pulso de cada cor */
+    var v = Math.sin(Math.PI * faixa(t, 1.9, 2.3)), a = Math.sin(Math.PI * faixa(t, 2.22, 2.62)), f = faixa(t, BATE.pm - .02, BATE.pm + .06) * .3;
     if (v + f > 0) luz(g, -W * .05, H * .1, D * .62, '229,50,45', (v * .6 + f).toFixed(3));
     if (a + f > 0) luz(g, W * 1.05, H * .1, D * .62, '47,123,255', (a * .6 + f).toFixed(3));
 
     /* o brasão bate pela frente: toda rachadura fica atrás de todo brasão */
     ORDEM.forEach(function (k) { desenhaRacha(g, k, t); });
     if (soVidro) return;
-    ['pc', 'pf', 'pp'].forEach(function (k) { if (t >= BATE[k]) desenhaBrasao(g, k, t); });
-    ['pc', 'pf', 'pp'].forEach(function (k) { if (t < BATE[k]) desenhaBrasao(g, k, t); });
-    /* tudo escurece para a PRF entrar e reacende na batida */
-    var esc = faixa(t, BATE.prf - VOO.prf, BATE.prf), some = 1 - faixa(t, BATE.prf, QUEBRA);
+    ANTES.forEach(function (k) { if (t >= BATE[k]) desenhaBrasao(g, k, t); });
+    ANTES.forEach(function (k) { if (t < BATE[k]) desenhaBrasao(g, k, t); });
+    /* tudo escurece para a PMPE entrar e reacende na batida */
+    var esc = faixa(t, BATE.pm - VOO.pm, BATE.pm), some = 1 - faixa(t, BATE.pm, QUEBRA);
     if (esc * some > 0) { g.fillStyle = 'rgba(8,8,10,' + (esc * some * .62).toFixed(3) + ')'; g.fillRect(-60, -60, W + 120, H + 120); }
-    if (esc) { luz(g, W / 2, H / 2, D * .5, '240,220,176', (.3 * esc * esc * some).toFixed(3)); desenhaBrasao(g, 'prf', t); }
+    if (esc) { luz(g, W / 2, H / 2, D * .5, '240,220,176', (.3 * esc * esc * some).toFixed(3)); desenhaBrasao(g, 'pm', t); }
   }
 
   /* ---------- faíscas e pó de vidro ---------- */
@@ -224,10 +225,10 @@ window.Abertura = function (tela, img) {
   }
 
   /* sem vidro para segurar, os brasões despencam inteiros, na frente dos cacos */
-  var QUEDA = { pc: [.02, -.9, -.05], pf: [.13, .8, .05], pp: [.06, -.5, -.02], prf: [.1, .75, .03] };
+  var QUEDA = { pc: [.02, -.9, -.05], prf: [.13, .8, .05], pf: [.06, -.5, -.02], pp: [.09, .6, .02], pm: [.1, .75, .03] };
   function cair(k, t) {
     var f = QUEDA[k], dt = t - QUEBRA, q = Math.max(0, dt - f[0]), o = pos[k], y = o.y + H * 1.35 * q * q; if (y > H + o.h) return;
-    var esc = 1 + (k === 'prf' ? .05 * Math.sin(Math.min(1, dt / .2) * Math.PI / 2) : 0) + .25 * q, h = o.h * esc, w = h * img[k].width / img[k].height;
+    var esc = 1 + (k === 'pm' ? .05 * Math.sin(Math.min(1, dt / .2) * Math.PI / 2) : 0) + .25 * q, h = o.h * esc, w = h * img[k].width / img[k].height;
     c.save(); c.translate(o.x + W * f[2] * q, y); c.rotate(o.giro + f[1] * q * q); c.drawImage(img[k], -w / 2, -h / 2, w, h); c.restore();
   }
 
@@ -261,11 +262,11 @@ window.Abertura = function (tela, img) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
     if (t < QUEBRA) {
       var x = 0, y = 0;
-      ORDEM.forEach(function (k, i) { var dt = t - BATE[k]; if (dt < 0) return; var f = [10, 13, 17, 30][i] * Math.exp(-dt * 9); x += f * Math.sin(dt * 92 + i); y += f * Math.cos(dt * 78 + i * 2); });
+      ORDEM.forEach(function (k, i) { var dt = t - BATE[k]; if (dt < 0) return; var f = TREME[k] * Math.exp(-dt * 9); x += f * Math.sin(dt * 92 + i); y += f * Math.cos(dt * 78 + i * 2); });
       c.save(); c.translate(x, y); vidro(c, t); c.restore();
       ORDEM.forEach(function (k) {
         var dt = t - BATE[k]; if (dt < 0 || dt > .5) return;
-        luz(c, pos[k].x, pos[k].y, D * (k === 'prf' ? .8 : .34), '255,246,222', (.62 * Math.exp(-dt * 13)).toFixed(3));
+        luz(c, pos[k].x, pos[k].y, D * (k === 'pm' ? .8 : APOIO[k] ? .22 : .34), '255,246,222', (.62 * Math.exp(-dt * 13)).toFixed(3));
         c.strokeStyle = 'rgba(240,220,176,' + (1 - dt * 2).toFixed(3) + ')'; c.lineWidth = 6 * (1 - dt * 2) + .5; c.beginPath(); c.arc(pos[k].x, pos[k].y, pos[k].h * (.35 + sai(dt * 2) * .9), 0, 6.283); c.stroke();
       });
     } else {

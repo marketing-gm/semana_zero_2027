@@ -52,7 +52,8 @@ Em `api/_plataforma.js`, cada concurso do formulário aponta para um curso:
 
 | Concurso | Curso |
 |---|---|
-| PC | Polícia Civil PE |
+| PM (na tela, PMPE) | Polícia Militar de Pernambuco |
+| PC (na tela, PCPE) | Polícia Civil PE |
 | PRF | PRF Administrativo |
 | PP | Polícia Penal PE |
 | PF | Polícia Federal |

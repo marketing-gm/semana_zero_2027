@@ -13,7 +13,7 @@ const { liberar, mensagem, registro, refazer } = require('./_plataforma');
 
 const DATA_SOURCE_ID = process.env.NOTION_SEMANA_ZERO_DATA_SOURCE_ID || '445bbae8-074c-819a-ae43-000b95374809';
 /* lista fechada: o Notion cria opção nova no select para qualquer texto que receba */
-const CONCURSOS = ['PC', 'PF', 'PRF', 'PP'];
+const CONCURSOS = ['PM', 'PC', 'PF', 'PRF', 'PP'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const limpa = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

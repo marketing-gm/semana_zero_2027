@@ -39,6 +39,10 @@ window.EVENTO = {
    O Liberal, 21/12/2026. A origem de cada linha está no README.
    --------------------------------------------------------- */
 window.VAGAS = {
+  /* 1.250 de soldado e 70 de oficial (Edital 001/2026). Inscrições encerradas */
+  pm: [
+    { uf: 'PE', nome: 'Pernambuco', vagas: 1320, status: 'Edital publicado, prova prevista para 21 de fevereiro de 2027' }
+  ],
   pc: [
     { uf: 'MG', nome: 'Minas Gerais',        vagas: 3000, status: 'Autorizado' },
     { uf: 'PE', nome: 'Pernambuco',          vagas: 1315, status: 'Edital publicado, provas em março de 2027' },

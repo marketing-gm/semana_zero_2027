@@ -8,7 +8,7 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 |---|---|
 | `dados.js` | Data, grupo, vagas restantes, inscrições abertas ou fechadas, vagas por estado |
 | `index.html` | Textos e metadados |
-| `abertura.js` | A abertura: os brasões batem na tela, a PRF derruba o vidro e aparecem o leão e o nome Semana Zero (5 s, em canvas) |
+| `abertura.js` | A abertura: os brasões batem na tela, a PMPE derruba o vidro e aparecem o leão e o nome Semana Zero (5 s, em canvas) |
 | `script.js` | Dispara a abertura, contador, carrosséis, rolagem e formulário |
 | `styles.css` | Visual, com as cores e fontes do siteCppemNovo |
 
@@ -18,7 +18,7 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 **Mudar o ritmo da abertura:** os tempos, em segundos, estão nas primeiras linhas de `abertura.js`. Ela toca em toda entrada, menos para quem chega por link com `#` ou usa o aparelho com movimento reduzido. Mantenha as batidas a mais de meio segundo uma da outra, por causa dos clarões.
 
-**Trocar fotos dos carrosséis:** listas `.fotos` (alunos) e `.salas` (aulas) no `index.html`. A classe `foto--prf` dá o destaque da PRF. Não precisa duplicar nada: o script fecha a volta.
+**Trocar fotos dos carrosséis:** listas `.fotos` (alunos) e `.salas` (aulas) no `index.html`. As classes `foto--pm` e `foto--prf` dão o destaque da PMPE e da PRF. Não precisa duplicar nada: o script fecha a volta.
 
 **Rodapé:** links, redes e Central de Ajuda repetem o rodapé do siteCppemNovo (`site-footer.tsx` e `social-icons.tsx`). Mudou lá, mude também no `index.html`.
 
@@ -26,9 +26,11 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 **Mudou o número de um concurso:** edite a linha em `VAGAS`, no `dados.js`. Os totais de Polícia Civil e Penal são somados dali. Use `vagas: null` quando o número não foi divulgado.
 
-**Os números da PF e da PRF** ficam no texto: `index.html`, nos painéis `#painel-pf` e `#painel-prf`. Os três destaques de PC e PP saem do `dados.js`: Pernambuco primeiro, depois os maiores.
+**PMPE, PCPE e PRF são os destaques**, nessa ordem: abertura, topo, seção Carreiras (com a sirene), lista do formulário e fotos. O valor gravado da PMPE é `PM` e o da PCPE é `PC`; não troque sem mudar `api/inscricao.js`, `api/_plataforma.js` e o painel de TV.
 
-**Mudou a data ou o horário:** `inicio` em `dados.js` controla os relógios. O texto "4 de janeiro" e "19h às 22h" aparece também em `index.html` e na imagem `public/og-semanazero.jpg`.
+**Os textos da PMPE, da PF e da PRF** ficam no `index.html`, nos painéis `#painel-pm`, `#painel-pf` e `#painel-prf`. Na PMPE e na PCPE, o número grande é a linha de Pernambuco do `dados.js` (`data-vagas="pm-PE"` e `"pc-PE"`). **Depois de 21/02/2027 (prova da PMPE), revise o painel `#painel-pm` e a dúvida da Polícia Militar.** Os três destaques da PP também saem de lá: Pernambuco primeiro, depois os maiores.
+
+**Mudou a data ou o horário:** `inicio` em `dados.js` controla os relógios. O texto "4 de janeiro" e "19h às 22h" aparece também em `index.html` e na imagem `public/og-semanazero-pmpe.jpg`.
 
 **Fundos:** ficam em `public/fundo`. Topo: `atirador` (o bgatirador do site). Carreiras: `operacao`. Fechamento: `leao`. O final `-m` é a versão de celular.
 
@@ -38,6 +40,7 @@ Site estático, sem build e sem dependências. Para ver no computador: `npx serv
 
 | Dado | Fonte |
 |---|---|
+| PM: PE (1.320 vagas, soldo, prova em 21/02/2027) | Edital 001/2026 no [Diário Oficial de PE, 29/09/2026](https://diariooficial.cepe.com.br/1/arquivos/resumoDiario/2026-09-29/2026-09-29E.pdf). Inscrições encerradas em 23/11/2026 |
 | PC: MG, TO, PA. PP: SP, MS, PB, PA | [O Liberal, 21/12/2026](https://www.oliberal.com/concurso/concursos-policiais-tem-vagas-previstas-e-salarios-de-ate-r-25-mil-em-2027-1.1205500) |
 | PC: PE, RN. PP: PE, AL, SE, CE | "Mapa dos concursos" no Notion do CPPEM |
 | PF | [Gran Cursos](https://blog.grancursosonline.com.br/concurso-pf-previsao-de-novo-concurso-em-2027/) |

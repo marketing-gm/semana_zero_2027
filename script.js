@@ -42,7 +42,7 @@
     $('pularAbertura').addEventListener('click', fim);
     document.addEventListener('keydown', tecla);
     window.addEventListener('resize', remede);
-    var img = {}, src = { pc: 'brasoes/pc.webp', pf: 'brasoes/pf.webp', pp: 'brasoes/pp.webp', prf: 'brasoes/prf.webp', leao: 'emblema-leao.webp' };
+    var img = {}, src = { pm: 'brasoes/pm.webp', pc: 'brasoes/pc.webp', prf: 'brasoes/prf.webp', pf: 'brasoes/pf.webp', pp: 'brasoes/pp.webp', leao: 'emblema-leao.webp' };
     var carga = Promise.all(Object.keys(src).map(function (k) {
       return new Promise(function (ok, erro) { var i = new Image(); i.onload = function () { img[k] = i; ok(); }; i.onerror = erro; i.src = 'public/' + src[k]; });
     }));
@@ -70,6 +70,12 @@
         li.appendChild(document.createTextNode(' (' + l.status.charAt(0).toLowerCase() + l.status.slice(1) + ')')); ul.appendChild(li);
       });
     });
+  });
+
+  /* um estado só: data-vagas="pc-PE" lê a linha de Pernambuco em dados.js */
+  todos('[data-vagas]').forEach(function (e) {
+    var p = e.dataset.vagas.split('-'), l = V[p[0]].filter(function (x) { return x.uf === p[1]; })[0];
+    if (l && l.vagas) { e.dataset.conta = l.vagas; e.dataset.fim = e.textContent = milhar(l.vagas); }
   });
 
   var restam = typeof E.vagasRestantes === 'number' ? Math.max(0, Math.min(E.vagas, E.vagasRestantes)) : null;
@@ -167,12 +173,12 @@
   }
   if (temIO) raiz.classList.add('anima');
   todos('.revela').forEach(function (e) { quandoVer(e, .15, function () { e.classList.add('visto'); }); });
-  if (temIO) { acende(0); cresce(0); $('painel-prf').querySelector('strong').textContent = '0'; }
+  if (temIO) { acende(0); cresce(0); }
   /* separados: no celular o número aparece bem antes das cadeiras */
   quandoVer($('contaCadeiras').parentNode, .5, function (anima) { if (anima) conta(2600, cresce); else cresce(1); });
   quandoVer($('cadeiras'), .2, function (anima) { if (anima) conta(2600, acende); else acende(1); });
 
-  /* carreiras: clicou no brasão, troca o destaque. A sirene é só da PRF (styles.css) */
+  /* carreiras: clicou no brasão, troca o destaque. A sirene é da PMPE, PCPE e PRF (styles.css) */
   var abas = todos('[data-carreira]'), rodada = 0;
   function numero(painel) {
     var e = painel.querySelector('[data-conta]'), minha = ++rodada; if (!e || calmo) return;
@@ -191,7 +197,6 @@
       ev.preventDefault(); var v = abas[(n + d + abas.length) % abas.length]; v.focus(); escolhe(v);
     });
   });
-  quandoVer($('painel-prf').querySelector('strong'), .6, function (anima) { if (anima && farda.dataset.ativa === 'prf') numero($('painel-prf')); else $('painel-prf').querySelector('strong').textContent = '13 mil'; });
   todos('.carrossel').forEach(function (el) {
     var k = carrossel(el);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (r) { k.ver(r[r.length - 1].isIntersecting); }, { rootMargin: '300px 0px' }).observe(el); else k.ver(true);
@@ -303,15 +308,28 @@
     function aponta(n) {
       vez = n;
       ops.forEach(function (o, i) { o.classList.toggle('ativa', i === n); });
-      if (n < 0) bt.removeAttribute('aria-activedescendant'); else bt.setAttribute('aria-activedescendant', ops[n].id);
+      if (n < 0) return bt.removeAttribute('aria-activedescendant');
+      bt.setAttribute('aria-activedescendant', ops[n].id);
+      /* lista mais baixa que as opções: a da vez fica sempre à vista */
+      var o = ops[n], fim = o.offsetTop + o.offsetHeight + 4;
+      if (o.offsetTop - 4 < lista.scrollTop) lista.scrollTop = o.offsetTop - 4; else if (fim > lista.scrollTop + lista.clientHeight) lista.scrollTop = fim - lista.clientHeight;
     }
+    /* abre para baixo; sem espaço, para o lado maior. Se não couber em nenhum, rola por dentro */
+    function encaixa() {
+      if (lista.hidden) return;
+      lista.classList.remove('para-cima'); lista.style.removeProperty('--cabe');
+      var r = bt.getBoundingClientRect(), alt = lista.offsetHeight;
+      var baixo = window.innerHeight - r.bottom - 12, cima = r.top - $('topo').getBoundingClientRect().bottom - 12, sobe = baixo < alt && cima > baixo;
+      lista.classList.toggle('para-cima', sobe);
+      lista.style.setProperty('--cabe', Math.max(110, Math.floor(sobe ? cima : baixo)) + 'px');
+    }
+    window.addEventListener('resize', encaixa);
     function abre(n) {
-      lista.hidden = false; lista.classList.remove('para-cima'); bt.setAttribute('aria-expanded', 'true'); bt.focus({ preventScroll: true });
-      /* embaixo o limite é a tela ou o fim da seção, que corta o que passar */
-      var r = bt.getBoundingClientRect(), alt = lista.offsetHeight + 8;
-      var baixo = Math.min(window.innerHeight, $('inicio').getBoundingClientRect().bottom) - r.bottom, cima = r.top - $('topo').getBoundingClientRect().bottom;
-      lista.classList.toggle('para-cima', baixo < alt && cima > baixo);
-      lista.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+      lista.hidden = false; bt.setAttribute('aria-expanded', 'true'); bt.focus({ preventScroll: true });
+      /* botão meio escondido na borda da tela: traz para dentro antes de medir */
+      var q = bt.getBoundingClientRect(), teto = $('topo').getBoundingClientRect().bottom;
+      if (q.top < teto + 4) window.scrollBy({ top: q.top - teto - 12, behavior: 'instant' }); else if (q.bottom > window.innerHeight - 4) window.scrollBy({ top: q.bottom - window.innerHeight + 12, behavior: 'instant' });
+      encaixa(); lista.scrollTop = 0;
       var atual = ops.findIndex(function (o) { return o.dataset.valor === bt.value; });
       aponta(atual < 0 ? n : atual);
     }

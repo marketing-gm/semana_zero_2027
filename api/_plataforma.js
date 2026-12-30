@@ -35,6 +35,7 @@ const CURSOS = {
    null = sem o ID do curso: a inscrição entra e o acesso fica pendente.
    Não chute um curso: depois da conta criada, a API responde 409 e não troca. */
 const CURSO_DO_CONCURSO = {
+  PM: 'PM PE', /* só PM; o unificado com Bombeiros é 'PMPE + CBMPE' */
   PC: 'Polícia Civil PE',
   PF: 'Polícia Federal',
   PRF: 'PRF Administrativo',
